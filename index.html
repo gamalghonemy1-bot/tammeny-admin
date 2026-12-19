@@ -21,10 +21,10 @@ h2{font-size:1.2rem}footer{text-align:center;margin-top:24px}[hidden]{display:no
 <footer><details><summary>عن المطور</summary>م / جمال غنيمي<br>واتساب: 01027488896<br>01125095956</details></footer>
 <script>
 const URL_='https://ensnizjlrfctbtacvfoz.supabase.co',KEY='sb_publishable_NcwDSw778o53E_Kw7LsUjQ_X9jWJb8Y';
-const PLANS={month:['شهري',1],quarter:['ربع سنوي',3],half:['نصف سنوي',6],year:['سنة كاملة',12],permanent:['تفعيل دائم',0]};
+const PLANS={week:['أسبوعي',0,7],month:['شهري',1],quarter:['ربع سنوي',3],half:['نصف سنوي',6],year:['سنة كاملة',12],permanent:['تفعيل دائم',0]};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 /* last valid day: months from the start day, clamped to the month's end */
-function expiry(start,plan){const n=PLANS[plan][1];if(!n)return null;const[y,m,d]=start.split('-').map(Number);
+function expiry(start,plan){const n=PLANS[plan][1],dd=PLANS[plan][2];const[y,m,d]=start.split('-').map(Number);if(dd)return iso(new Date(y,m-1,d+dd-1));if(!n)return null;
 const last=new Date(y,m+n,0).getDate();const e=new Date(y,m-1+n,Math.min(d,last));if(d<=last)e.setDate(e.getDate()-1);return iso(e)}
 /* renewal starts after the current period, or today if it already ended */
 function renew(old,plan,today){let s=today;if(old&&old>=today){const[y,m,d]=old.split('-').map(Number);s=iso(new Date(y,m-1,d+1))}return{start:s,end:expiry(s,plan)}}
